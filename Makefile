@@ -4,6 +4,7 @@
 #   make disk   build/senha.dsk: a disk that boots by itself (CALL 49408)
 #   make dist   dist/: the tape, the WAV, the disk and INSTRUCTIONS.txt (kept in git)
 #   make run    build/run: the headless emulator used by the tests
+#   make filme  build/Senha TK2000 - demonstracao.mp4: the demo film (tools/filme/)
 
 PYTHON ?= .venv/bin/python3
 EMU ?= ../emulador-tk2000/src
@@ -45,4 +46,10 @@ build/run: tools/harness/run.cpp
 	    $(EMU)/Bus.cpp $(EMU)/Cpu6502.cpp $(EMU)/Rom.cpp $(EMU)/Ram.cpp $(EMU)/Video.cpp \
 	    $(EMU)/Audio.cpp $(EMU)/Keyboard.cpp $(EMU)/Tape.cpp $(EMU)/Disk.cpp $(SDL_LIBS) -o $@
 
-.PHONY: all wav disk dist run
+filme: build/run dist
+	mkdir -p build/filme/sons
+	python3 ../emulador-tk2000/tools/mkkeyclick.py B --wav build/filme/sons
+	$(PYTHON) tools/filme/roteiro.py
+	$(PYTHON) tools/filme/compor.py "build/Senha TK2000 - demonstracao.mp4" --sons build/filme/sons
+
+.PHONY: all wav disk dist run filme

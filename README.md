@@ -77,6 +77,25 @@ Needs `ca65`/`ld65` (cc65) and, for `make run`, SDL2.
 - `tools/mkct2.py`, `tools/lz.py`, `tools/ct2wav.py`, `tools/mkdsk.py` + `src/boot.s`: the
   tape, the packer, the tape as sound, the disk.
 
+## The demo film (2026-12-19)
+
+`build/Senha TK2000 - demonstracao.mp4` (2 min 28 s, 1600x1194, 7.6 MB; not in git; `make filme`):
+one session with no cuts, in the monitor and on the keyboard of the emulator's TK2000 photo, the
+keys going down while pressed and clicking (style B, as in the VisiCalc film). `CALL 49408` is
+typed; the title plays (the plates flip, the tune), the arrows show levels 2 and 3 and come back;
+then levels 1, 2 and 3 are cracked at a person's pace (pauses to think, one row checked with a hole
+still empty: the warning), each row chosen from the clues on the screen. It ends with a 2 s
+credits screen, "By Claude and Ramurti" at the bottom right.
+
+- `tools/filme/roteiro.py`: the session. The player drives the game live through the harness's
+  control channel (`-C`), so it can read the clues; `CALL 49408` goes as `-k` keys with `-n` (a new
+  harness option: do not type it). The harness records the frames (`-V`), the sound (`-a`) and
+  the sound's sample count at the end of each frame (`-I`).
+- `tools/filme/compor.py` (from the VisiCalc film): each frame in the monitor, the keys, the key
+  sounds, ffmpeg. The sound is rebuilt frame by frame from `-I`: the `-a` recording starts ~3 s
+  before the first frame (the harness's boot), so used as is it would run 3 s ahead of the
+  picture. Measured: the first clue appears at 41.50 s, its ding starts at 41.52 s.
+
 ## Tests
 
 - `tools/flowtest.py BOT [START_LEVEL] [-- emulator options]`: the whole game in the headless

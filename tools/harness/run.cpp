@@ -213,6 +213,7 @@ int main(int argc, char** argv) {
 		return 2;
 	}
 	double total = 30;
+	bool noType = false;		// -n: não digita CALL 49408 / LOADT (um roteiro digita com -k, para um filme)
 	FILE* vidf = nullptr;
 	std::string ctlOut, ctlIn;
 	FILE* idxf = nullptr;		// -I ARQ: a cada quadro de -V, quantas amostras de som (-a) já foram gravadas (uint32)
@@ -271,6 +272,9 @@ int main(int argc, char** argv) {
 			auto c = val.find(':');
 			ctlOut = val.substr(0, c);
 			ctlIn = val.substr(c + 1);
+		} else if (opt == "-n") {
+			noType = true;
+			i--;
 		} else if (opt == "-I") {
 			idxf = fopen(val.c_str(), "wb");
 		} else if (opt == "-V") {
@@ -294,7 +298,7 @@ int main(int argc, char** argv) {
 		fprintf(stderr, "não foi possível ler %s\n", argv[1]);
 		return 1;
 	}
-	kb.typeText(isDisk ? "CALL 49408\n" : "LOADT\n");
+	if (!noType) kb.typeText(isDisk ? "CALL 49408\n" : "LOADT\n");
 	while (kb.isTyping()) {
 		run(0.1);
 	}
