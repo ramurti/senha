@@ -1,0 +1,86 @@
+SENHA - para o Microdigital TK2000 II Color
+===========================================
+
+O TK2000 esconde uma SENHA: uma fileira de pinos coloridos, atrás das
+plaquinhas com "?" no alto do tabuleiro. Você tem algumas tentativas para
+descobri-la. A cada tentativa, o TK2000 dá as PISTAS:
+
+  marcador BRANCO     um pino da cor certa no LUGAR CERTO
+  marcador VERMELHO   um pino da cor certa, mas no lugar errado (SÓ A COR)
+
+As pistas não dizem QUAIS pinos acertaram: isso é você quem deduz.
+
+
+COMO CARREGAR
+-------------
+Emulador:    insira a fita  senha.ct2  e digite  LOADT  (RETURN).
+TK2000 real: ligue a entrada de cassete, digite  LOADT  (RETURN) e toque
+             o arquivo  senha.wav  com volume alto.
+Disco:       insira o disco  senha.dsk  na interface de disco e digite
+             CALL 49408  (RETURN): o jogo começa em poucos segundos.
+
+A fita leva pouco mais de um minuto e o jogo começa sozinho, com a tela de
+abertura: as plaquinhas viram uma a uma e mostram S-E-N-H-A, e toca a
+música.
+
+
+ESCOLHENDO O NÍVEL (na tela de abertura)
+----------------------------------------
+SETA ESQUERDA / DIREITA   escolhe o nível em que você começa (de 1 a 6);
+                          as regras do nível aparecem logo abaixo
+SETA PARA BAIXO           começa o jogo nesse nível
+(ou o BOTÃO do joystick, ou RETURN)
+
+
+CONTROLES NO JOGO (só as setas, ou um joystick)
+-----------------------------------------------
+SETA ESQUERDA / DIREITA   escolhe o furo (a marca branca em cima e embaixo)
+SETA PARA CIMA / BAIXO    troca a cor do pino nesse furo (cada cor tem a
+                          sua nota musical; segurando, as cores passam)
+BOTÃO (ou ESPAÇO, RETURN) confere a fileira
+
+A primeira fileira começa vazia; cada fileira nova começa com uma cópia da
+anterior, para você só mudar o que quiser. Com algum furo vazio, a fileira
+não é conferida (um zumbido avisa). As tentativas sobem de baixo para cima;
+a setinha à esquerda mostra a fileira da vez.
+
+
+AS CORES
+--------
+São oito pinos: vermelho, verde, azul, ciano, branco e três de listras
+(vermelho com verde, vermelho com azul, branco com vermelho). Numa TV as
+listras se misturam e parecem marrom, roxo e rosa. Os níveis com 6 cores
+usam só os seis primeiros; o quadro CORES, à esquerda, mostra quais.
+
+
+OS NÍVEIS
+---------
+      nome       senha  cores  repete cor?   tentativas
+  1   APRENDIZ     4      6     não             10
+  2   CURIOSO      4      6     pode            10
+  3   DETETIVE     5      6     não             10
+  4   ESPIÃO       5      8     pode            10
+  5   AGENTE       5      8     pode             9
+  6   MESTRE       5      8     pode             8
+
+DESCOBRIU: as plaquinhas viram e mostram a senha, e você passa para o
+próximo nível.
+NÃO DESCOBRIU: a senha aparece, você perde uma das três VIDAS (os
+corações ao lado do nível) e joga o mesmo nível de novo, com uma senha
+nova. Sem vidas: FIM DE JOGO.
+
+Descubra a senha do MESTRE e você é o MESTRE DAS SENHAS!
+
+
+DICAS
+-----
+- Na primeira tentativa, use cores diferentes: as pistas dizem quantas
+  delas estão na senha.
+- Uma fileira sem nenhuma pista também ajuda muito: nenhuma daquelas cores
+  está na senha.
+- Antes de conferir, pergunte-se: esta fileira combina com TODAS as pistas
+  que já recebi? Se não combina, ela não pode ser a senha.
+
+Senha é um jogo original para o TK2000, por Claude & Ramurti (as regras
+são as do clássico jogo de quebrar o código, conhecido no Brasil como
+Senha).
